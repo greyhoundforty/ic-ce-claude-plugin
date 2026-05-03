@@ -2,6 +2,10 @@
 description = "Load plugin locally in a Claude Code session"
 run = "claude --plugin-dir ."
 
+[tasks.validate]
+description = "Run plugin validation tests (manifest, MCP config, skills)"
+run = "cd tests && pip install -r requirements.txt -q && pytest -v"
+
 [tasks.reload]
 description = "Reminder: run /reload-plugins inside an active Claude session"
 run = "echo 'Inside your Claude session, run: /reload-plugins'"

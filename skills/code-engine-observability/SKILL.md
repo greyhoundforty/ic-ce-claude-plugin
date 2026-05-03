@@ -223,6 +223,19 @@ and unflushed output can be lost if the container is killed before flushing.
 
 ---
 
+## IAM requirements
+
+| Operation | Minimum IAM role |
+|---|---|
+| Stream app / job / build logs via CLI | Code Engine Reader |
+| Configure platform log forwarding on a CE project | Code Engine Manager |
+| View logs in IBM Log Analysis | Log Analysis `Reader` platform role |
+| Provision IBM Log Analysis instance | `Editor` on IBM Log Analysis service |
+| View metrics in IBM Cloud Monitoring | Monitoring `Viewer` platform role |
+| Provision IBM Cloud Monitoring instance | `Editor` on IBM Cloud Monitoring service |
+
+---
+
 ## Common failure patterns
 
 | Symptom | Likely cause | Fix |

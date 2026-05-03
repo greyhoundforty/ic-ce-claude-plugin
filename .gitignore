@@ -1,1 +1,2 @@
 .claude/worktrees/*
+tests/__pycache__/
