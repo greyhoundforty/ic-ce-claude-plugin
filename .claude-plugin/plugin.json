@@ -1,0 +1,5 @@
+{
+  "name": "ibmcloud-code-engine",
+  "version": "0.1.0",
+  "description": "IBM Cloud Code Engine plugin — deep domain knowledge and live API access for Code Engine applications, jobs, builds, projects, secrets, networking, observability, and service bindings."
+}

@@ -1,0 +1,20 @@
+[tasks.test]
+description = "Load plugin locally in a Claude Code session"
+run = "claude --plugin-dir ."
+
+[tasks.reload]
+description = "Reminder: run /reload-plugins inside an active Claude session"
+run = "echo 'Inside your Claude session, run: /reload-plugins'"
+
+[tasks.check]
+description = "Verify required IBM Cloud CLI plugins are installed"
+run = """
+echo "Checking ibmcloud CLI..."
+ibmcloud --version
+
+echo "\nChecking code-engine plugin..."
+ibmcloud plugin show code-engine 2>/dev/null && echo "code-engine plugin: OK" || echo "MISSING — run: ibmcloud plugin install code-engine"
+
+echo "\nChecking container-registry plugin..."
+ibmcloud plugin show container-registry 2>/dev/null && echo "container-registry plugin: OK" || echo "MISSING — run: ibmcloud plugin install container-registry"
+"""
