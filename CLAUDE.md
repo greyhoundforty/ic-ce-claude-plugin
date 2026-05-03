@@ -43,17 +43,17 @@ Key rules:
 
 ## Current project state
 
-Directory structure has been scaffolded locally. The following still needs to be
-built out:
+All phases complete as of 2026-05-03:
 
-- [ ] `.claude-plugin/plugin.json` — manifest
-- [ ] `skills/` — individual skill files (the main work)
-- [ ] `.mcp.json` — wire in the existing ibmcloud-vpc-mcp / Code Engine MCP server
-- [ ] `README.md` — user-facing install and usage docs
+- [x] `.claude-plugin/plugin.json` — manifest (name: ibmcloud-code-engine, v0.1.0)
+- [x] `skills/` — 8 skills covering all planned areas (see table below)
+- [x] `.mcp.json` — wired to `ibmcloud --mcp-transport stdio` with unified CE tool list
+- [x] `README.md` — install, usage, dev workflow, project structure
+- [x] `tests/` — pytest suite: 144 tests across manifest, MCP config, and all 8 skills
+- [x] `mise.toml` — `test`, `validate`, `reload`, `check` tasks
 
-An existing MCP server (`ibmcloud-vpc-mcp`) is already in use in Claude Desktop and
-has Code Engine tools. The `.mcp.json` in the plugin will point to that server (or
-a dedicated CE variant of it).
+MCP server uses the official IBM Cloud CLI built-in MCP transport (`ibmcloud --mcp-transport stdio`),
+not a separate server process. No `ibmcloud-vpc-mcp` dependency.
 
 ---
 

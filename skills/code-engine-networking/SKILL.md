@@ -219,6 +219,17 @@ CE does not have a native IP allowlist feature for app ingress. Options:
 
 ---
 
+## IAM requirements
+
+| Operation | Minimum IAM role |
+|---|---|
+| Create / update / delete domain mappings | Code Engine Developer |
+| Change app visibility | Code Engine Developer |
+| Create TLS secrets for domain mappings | Code Engine Developer |
+| Create VPC-connected project (network wiring at create time) | Code Engine Manager |
+
+---
+
 ## Common failure patterns
 
 | Symptom | Likely cause | Fix |
