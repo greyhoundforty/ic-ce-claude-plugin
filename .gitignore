@@ -1,2 +1,4 @@
 .claude/worktrees/*
 tests/__pycache__/
+mcp_server/.venv/
+mcp_server/uv.lock
