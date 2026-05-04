@@ -11,15 +11,37 @@ def _run_ce(args: list[str]) -> tuple[int, str, str]:
 
 
 def app_list() -> str:
-    raise NotImplementedError
+    """List all applications in the current Code Engine project."""
+    rc, stdout, stderr = _run_ce(["application", "list", "--output", "json"])
+    if rc != 0:
+        raise ValueError(stderr.strip() or "ibmcloud command failed")
+    stdout = stdout.strip()
+    if not stdout or "No applications" in stdout:
+        return "[]"
+    return stdout
 
 
 def app_get(name: str) -> str:
-    raise NotImplementedError
+    """Get details for a single Code Engine application."""
+    rc, stdout, stderr = _run_ce(
+        ["application", "get", "--name", name, "--output", "json"]
+    )
+    if rc != 0:
+        raise ValueError(stderr.strip() or f"Application '{name}' not found")
+    return stdout.strip()
 
 
 def app_revision_list(application: str) -> str:
-    raise NotImplementedError
+    """List all revisions for a Code Engine application, newest first."""
+    rc, stdout, stderr = _run_ce(
+        ["revision", "list", "--application", application, "--output", "json"]
+    )
+    if rc != 0:
+        raise ValueError(stderr.strip() or "ibmcloud command failed")
+    stdout = stdout.strip()
+    if not stdout or "No revisions" in stdout:
+        return "[]"
+    return stdout
 
 
 def app_update(
@@ -32,7 +54,32 @@ def app_update(
     env: list[str] | None = None,
     wait: bool = False,
 ) -> str:
-    raise NotImplementedError
+    """Update a Code Engine application. At least one optional param must be set."""
+    has_update = any([image, cpu, memory, min_scale is not None, max_scale is not None, bool(env)])
+    if not has_update:
+        raise ValueError("At least one update parameter must be provided besides 'name'")
+
+    cmd = ["application", "update", "--name", name]
+    if image:
+        cmd += ["--image", image]
+    if cpu:
+        cmd += ["--cpu", cpu]
+    if memory:
+        cmd += ["--memory", memory]
+    if min_scale is not None:
+        cmd += ["--min-scale", str(min_scale)]
+    if max_scale is not None:
+        cmd += ["--max-scale", str(max_scale)]
+    if env:
+        for kv in env:
+            cmd += ["--env", kv]
+    if wait:
+        cmd.append("--wait")
+
+    rc, stdout, stderr = _run_ce(cmd)
+    if rc != 0:
+        raise ValueError(stderr.strip() or "application update failed")
+    return stdout.strip()
 
 
 if __name__ == "__main__":
