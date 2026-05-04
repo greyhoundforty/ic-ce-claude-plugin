@@ -15,6 +15,8 @@ PLUGIN_ROOT = Path(__file__).parent.parent
 EXPECTED_SKILLS = [
     "code-engine-apps",
     "code-engine-builds",
+    "code-engine-datastores",
+    "code-engine-event-subscriptions",
     "code-engine-jobs",
     "code-engine-networking",
     "code-engine-observability",
