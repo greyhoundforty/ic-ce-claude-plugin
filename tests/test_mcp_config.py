@@ -61,3 +61,22 @@ def test_mcp_server_includes_required_tools(mcp_config):
 
     missing = [t for t in REQUIRED_CE_TOOLS if t not in tools]
     assert not missing, f"MCP config is missing required tools: {missing}"
+
+
+def test_mcp_config_has_ce_apps_server(mcp_config):
+    assert "ce-apps" in mcp_config["mcpServers"], \
+        "ce-apps MCP server entry missing from .mcp.json"
+
+
+def test_ce_apps_server_command(mcp_config):
+    server = mcp_config["mcpServers"]["ce-apps"]
+    assert server.get("command") == "uv", \
+        "ce-apps server must use 'uv' as the command"
+
+
+def test_ce_apps_server_args(mcp_config):
+    args = mcp_config["mcpServers"]["ce-apps"]["args"]
+    assert "run" in args
+    assert "--project" in args
+    idx = args.index("--project")
+    assert args[idx + 1] == "mcp_server"
