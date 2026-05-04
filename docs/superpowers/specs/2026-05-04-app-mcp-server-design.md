@@ -37,7 +37,7 @@ docs/
     },
     "ce-apps": {
       "command": "uv",
-      "args": ["run", "--project", "mcp_server", "python", "mcp_server/server.py"]
+      "args": ["run", "--with", "mcp", "python", "mcp_server/server.py"]
     }
   }
 }
@@ -113,5 +113,5 @@ File: `tests/test_mcp_server.py`. All tests mock `subprocess.run` — no IBM Clo
 ```toml
 [tasks.serve]
 description = "Run the custom CE apps MCP server locally for testing"
-run = "uv run --project mcp_server python mcp_server/server.py"
+run = "uv run --with mcp python mcp_server/server.py"
 ```

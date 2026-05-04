@@ -510,7 +510,7 @@ Append to `mise.toml`:
 
 [tasks.serve]
 description = "Run the custom CE apps MCP server locally for manual testing"
-run = "uv run --project mcp_server python mcp_server/server.py"
+run = "uv run --with mcp python mcp_server/server.py"
 ```
 
 - [ ] **Step 5: Run the 3 new config tests and confirm they pass**
@@ -551,7 +551,7 @@ Expected: all tests pass. The suite currently has 144 tests (manifest, MCP confi
 ```bash
 cd /Users/ryan/claude-projects/ic-ce-claude-plugin
 echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"0"}}}' \
-  | uv run --project mcp_server python mcp_server/server.py
+  | uv run --with mcp python mcp_server/server.py
 ```
 
 Expected: server responds with a JSON-RPC initialize response (contains `"serverInfo"`) and then waits. Press `Ctrl+C` to exit.

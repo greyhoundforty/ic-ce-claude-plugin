@@ -77,6 +77,7 @@ def test_ce_apps_server_command(mcp_config):
 def test_ce_apps_server_args(mcp_config):
     args = mcp_config["mcpServers"]["ce-apps"]["args"]
     assert "run" in args
-    assert "--project" in args
-    idx = args.index("--project")
-    assert args[idx + 1] == "mcp_server"
+    assert "--with" in args
+    idx = args.index("--with")
+    assert args[idx + 1] == "mcp"
+    assert "mcp_server/server.py" in args
