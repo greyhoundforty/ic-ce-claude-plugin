@@ -146,3 +146,47 @@ def test_app_update_multiple_params():
 def test_app_update_no_params():
     with pytest.raises(ValueError, match="At least one update parameter"):
         server.app_update(name="my-app")
+
+
+# ---------------------------------------------------------------------------
+# app_revision_delete
+# ---------------------------------------------------------------------------
+
+def test_app_revision_delete_happy_path():
+    with patch("subprocess.run", return_value=make_result(stdout="Deleting application revision 'my-app-00003'...\nOK")) as mock_run:
+        result = server.app_revision_delete(name="my-app-00003")
+        cmd = mock_run.call_args[0][0]
+        assert "revision" in cmd
+        assert "delete" in cmd
+        assert "--name" in cmd
+        assert cmd[cmd.index("--name") + 1] == "my-app-00003"
+        assert "--force" in cmd
+        assert "OK" in result
+
+
+def test_app_revision_delete_not_found():
+    with patch("subprocess.run", return_value=make_result(returncode=1, stderr="Revision 'missing-00001' not found")):
+        with pytest.raises(ValueError, match="not found"):
+            server.app_revision_delete(name="missing-00001")
+
+
+# ---------------------------------------------------------------------------
+# app_delete
+# ---------------------------------------------------------------------------
+
+def test_app_delete_happy_path():
+    with patch("subprocess.run", return_value=make_result(stdout="Deleting application 'my-app'...\nOK")) as mock_run:
+        result = server.app_delete(name="my-app")
+        cmd = mock_run.call_args[0][0]
+        assert "application" in cmd
+        assert "delete" in cmd
+        assert "--name" in cmd
+        assert cmd[cmd.index("--name") + 1] == "my-app"
+        assert "--force" in cmd
+        assert "OK" in result
+
+
+def test_app_delete_not_found():
+    with patch("subprocess.run", return_value=make_result(returncode=1, stderr="Application 'missing' not found")):
+        with pytest.raises(ValueError, match="not found"):
+            server.app_delete(name="missing")

@@ -82,6 +82,22 @@ def app_update(
     return stdout.strip()
 
 
+def app_revision_delete(name: str) -> str:
+    """Delete a specific revision of a Code Engine application."""
+    rc, stdout, stderr = _run_ce(["revision", "delete", "--name", name, "--force"])
+    if rc != 0:
+        raise ValueError(stderr.strip() or f"Revision '{name}' not found")
+    return stdout.strip()
+
+
+def app_delete(name: str) -> str:
+    """Delete a Code Engine application and all its revisions."""
+    rc, stdout, stderr = _run_ce(["application", "delete", "--name", name, "--force"])
+    if rc != 0:
+        raise ValueError(stderr.strip() or f"Application '{name}' not found")
+    return stdout.strip()
+
+
 if __name__ == "__main__":
     from mcp.server.fastmcp import FastMCP
 
@@ -90,4 +106,6 @@ if __name__ == "__main__":
     mcp.tool()(app_get)
     mcp.tool()(app_revision_list)
     mcp.tool()(app_update)
+    mcp.tool()(app_revision_delete)
+    mcp.tool()(app_delete)
     mcp.run()
