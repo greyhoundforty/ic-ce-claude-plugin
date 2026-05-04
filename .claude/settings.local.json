@@ -8,7 +8,22 @@
       "Bash(git commit -m ' *)",
       "Bash(git fetch *)",
       "Bash(git checkout *)",
-      "Bash(git pull *)"
+      "Bash(git pull *)",
+      "mcp__ibmcloud__ibmcloud_code-engine_project_list",
+      "mcp__ibmcloud__ibmcloud_code-engine_buildrun_list",
+      "mcp__ibmcloud__ibmcloud_code-engine_project_select",
+      "Bash(ibmcloud ce *)",
+      "Bash(uv sync *)",
+      "Bash(pip install *)",
+      "Bash(pytest test_mcp_server.py -v)",
+      "Bash(pytest test_mcp_config.py::test_mcp_config_has_ce_apps_server test_mcp_config.py::test_ce_apps_server_command test_mcp_config.py::test_ce_apps_server_args -v)",
+      "Bash(pytest -v)",
+      "Bash(timeout 5 uv run --project mcp_server python mcp_server/server.py)",
+      "Bash(uv run *)",
+      "Bash(uv *)",
+      "mcp__ce-apps__app_list",
+      "mcp__ce-apps__app_revision_list",
+      "Bash(pytest test_mcp_server.py::test_app_revision_delete_happy_path test_mcp_server.py::test_app_revision_delete_not_found test_mcp_server.py::test_app_delete_happy_path test_mcp_server.py::test_app_delete_not_found -v)"
     ]
   }
 }

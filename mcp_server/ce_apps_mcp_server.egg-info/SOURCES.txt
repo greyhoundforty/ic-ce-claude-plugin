@@ -1,0 +1,6 @@
+pyproject.toml
+ce_apps_mcp_server.egg-info/PKG-INFO
+ce_apps_mcp_server.egg-info/SOURCES.txt
+ce_apps_mcp_server.egg-info/dependency_links.txt
+ce_apps_mcp_server.egg-info/requires.txt
+ce_apps_mcp_server.egg-info/top_level.txt
